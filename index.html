@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selección de Identificación</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="container">
+    <!-- Encabezado / Bienvenida -->
+    <header class="header">
+      <h1>Bienvenido</h1>
+      <p>Seleccione el tipo de identificación:</p>
+    </header>
+
+    <!-- Botones de Selección -->
+    <section class="grid-options">
+      <button class="btn-option" onclick="seleccionarOpcion('Teléfono')">Teléfono</button>
+      <button class="btn-option" onclick="seleccionarOpcion('Cédula')">Cédula</button>
+      <button class="btn-option" onclick="seleccionarOpcion('RNC')">RNC</button>
+      <button class="btn-option" onclick="seleccionarOpcion('Pasaporte')">Pasaporte</button>
+    </section>
+
+    <!-- Pie de página informativo -->
+    <footer class="footer-info">
+      <p>Con la App Mi Claro reporta averías, realiza acuerdos de pago, paga facturas, recarga, compra internet y más.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

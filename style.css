@@ -1,0 +1,74 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f8f9fa;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  background: #ffffff;
+  padding: 40px 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+}
+
+/* Encabezado */
+.header h1 {
+  font-size: 2rem;
+  color: #333333;
+  margin-bottom: 8px;
+}
+
+.header p {
+  font-size: 1.1rem;
+  color: #666666;
+  margin-bottom: 25px;
+}
+
+/* Grid para los botones */
+.grid-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.btn-option {
+  background-color: #ffffff;
+  color: #333333;
+  border: 2px solid #333333;
+  border-radius: 8px;
+  padding: 15px 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-option:hover {
+  background-color: #da291c; /* Rojo Claro */
+  color: #ffffff;
+  border-color: #da291c;
+}
+
+.btn-option:active {
+  transform: scale(0.98);
+}
+
+/* Texto informativo */
+.footer-info p {
+  font-size: 0.85rem;
+  color: #777777;
+  line-height: 1.4;
+}
