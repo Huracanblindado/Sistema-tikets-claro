@@ -1,34 +1,103 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Selección de Identificación</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Tickets - Claro</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <main class="container">
-    <!-- Encabezado / Bienvenida -->
-    <header class="header">
-      <h1>Bienvenido</h1>
-      <p>Seleccione el tipo de identificación:</p>
-    </header>
+    <div class="kiosk-container">
 
-    <!-- Botones de Selección -->
-    <section class="grid-options">
-      <button class="btn-option" onclick="seleccionarOpcion('Teléfono')">Teléfono</button>
-      <button class="btn-option" onclick="seleccionarOpcion('Cédula')">Cédula</button>
-      <button class="btn-option" onclick="seleccionarOpcion('RNC')">RNC</button>
-      <button class="btn-option" onclick="seleccionarOpcion('Pasaporte')">Pasaporte</button>
-    </section>
+        <!-- PANTALLA 1: Tipo de Identificación -->
+        <div id="screen-1" class="screen active">
+            <h2>Bienvenido</h2>
+            <p class="subtitle">Seleccione el tipo de identificación:</p>
+            
+            <div class="grid-2x2">
+                <button class="btn-primary" onclick="selectDoc('Teléfono')">Teléfono</button>
+                <button class="btn-primary" onclick="selectDoc('Cédula')">Cédula</button>
+                <button class="btn-primary" onclick="selectDoc('RNC')">RNC</button>
+                <button class="btn-primary" onclick="selectDoc('Pasaporte')">Pasaporte</button>
+            </div>
 
-    <!-- Pie de página informativo -->
-    <footer class="footer-info">
-      <p>Con la App Mi Claro reporta averías, realiza acuerdos de pago, paga facturas, recarga, compra internet y más.</p>
-    </footer>
-  </main>
+            <footer class="footer-text">
+                Con la App Mi Claro reporta averías, realiza acuerdos de pago, paga facturas, recarga, compra internet y más.
+            </footer>
+        </div>
 
-  <script src="script.js"></script>
+        <!-- PANTALLA 2: Teclado de Entrada -->
+        <div id="screen-2" class="screen">
+            <h3 id="input-title">Ingrese su documento</h3>
+            
+            <div class="input-display" id="display-box"></div>
+
+            <!-- Teclado Virtual -->
+            <div class="keyboard">
+                <div class="row">
+                    <button onclick="pressKey('1')">1</button><button onclick="pressKey('2')">2</button><button onclick="pressKey('3')">3</button><button onclick="pressKey('4')">4</button><button onclick="pressKey('5')">5</button><button onclick="pressKey('6')">6</button><button onclick="pressKey('7')">7</button><button onclick="pressKey('8')">8</button><button onclick="pressKey('9')">9</button><button onclick="pressKey('0')">0</button>
+                </div>
+                <div class="row">
+                    <button onclick="pressKey('Q')">Q</button><button onclick="pressKey('W')">W</button><button onclick="pressKey('E')">E</button><button onclick="pressKey('R')">R</button><button onclick="pressKey('T')">T</button><button onclick="pressKey('Y')">Y</button><button onclick="pressKey('U')">U</button><button onclick="pressKey('I')">I</button><button onclick="pressKey('O')">O</button><button onclick="pressKey('P')">P</button>
+                </div>
+                <div class="row">
+                    <button onclick="pressKey('A')">A</button><button onclick="pressKey('S')">S</button><button onclick="pressKey('D')">D</button><button onclick="pressKey('F')">F</button><button onclick="pressKey('G')">G</button><button onclick="pressKey('H')">H</button><button onclick="pressKey('J')">J</button><button onclick="pressKey('K')">K</button><button onclick="pressKey('L')">L</button>
+                </div>
+                <div class="row">
+                    <button onclick="pressKey('Z')">Z</button><button onclick="pressKey('X')">X</button><button onclick="pressKey('C')">C</button><button onclick="pressKey('V')">V</button><button onclick="pressKey('B')">B</button><button onclick="pressKey('N')">N</button><button onclick="pressKey('M')">M</button><button onclick="pressKey('Ñ')">Ñ</button>
+                    <button class="btn-action" onclick="submitInput()">OK</button>
+                    <button class="btn-action" onclick="clearAll()">🗑️</button>
+                    <button class="btn-action" onclick="backspace()">⌫</button>
+                </div>
+            </div>
+
+            <button class="btn-nav" onclick="showScreen('screen-1')">Regresar</button>
+        </div>
+
+        <!-- PANTALLA 3: Selección de Servicios y Preferencias -->
+        <div id="screen-3" class="screen">
+            <h2>Seleccione su servicio</h2>
+            
+            <div class="service-layout">
+                <!-- Columna Servicios -->
+                <div class="grid-services">
+                    <button class="btn-service" onclick="finishTicket('Adquirir productos')">Adquirir productos y servicios</button>
+                    <button class="btn-service" onclick="finishTicket('Solicitud de cambio')">Solicitud de cambio</button>
+                    <button class="btn-service" onclick="finishTicket('Solicitud de información')">Solicitud de información</button>
+                    <button class="btn-service" onclick="finishTicket('Cambiazo')">Cambiazo</button>
+                    <button class="btn-service" onclick="finishTicket('Servicio técnico móvil')">Servicio técnico móvil</button>
+                    <button class="btn-service" onclick="finishTicket('Inconveniente con servicio')">Inconveniente con el servicio</button>
+                    <button class="btn-service" onclick="finishTicket('Cancelaciones')">Cancelaciones</button>
+                    <button class="btn-service" onclick="finishTicket('Caja')">Caja</button>
+                </div>
+
+                <!-- Columna Accesibilidad / Prioridad -->
+                <div class="priority-panel">
+                    <p class="priority-title">Seleccione si cumple con estas condiciones:</p>
+                    <button class="btn-icon" onclick="togglePriority(this, 'Discapacidad Motora')">♿</button>
+                    <button class="btn-icon" onclick="togglePriority(this, 'Discapacidad Auditiva')">🧏</button>
+                    <button class="btn-icon" onclick="togglePriority(this, 'Envejeciente')">👨‍🦯</button>
+                    <button class="btn-icon" onclick="togglePriority(this, 'Embarazada')">🤰</button>
+                </div>
+            </div>
+
+            <button class="btn-nav" onclick="showScreen('screen-2')">Regresar</button>
+        </div>
+
+        <!-- PANTALLA TICKET GENERADO -->
+        <div id="screen-ticket" class="screen">
+            <h2>¡Ticket Generado!</h2>
+            <div class="ticket-box">
+                <p>Su número de turno es:</p>
+                <h1 id="ticket-number">A-001</h1>
+                <p id="ticket-info"></p>
+            </div>
+            <button class="btn-primary" onclick="resetKiosk()">Finalizar</button>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
